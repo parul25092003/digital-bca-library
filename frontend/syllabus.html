@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syllabus | Digital BCA Library</title>
+    <link rel="icon" type="image/png" href="https://img.icons8.com/ios-filled/50/2563eb/open-book.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .sidebar-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar-link.active {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+        }
+        .semester-tab {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .syllabus-card-full {
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .syllabus-card-full:hover {
+            transform: translateY(-2px);
+            border-color: rgba(37, 99, 235, 0.15);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.02), 0 10px 10px -5px rgba(0, 0, 0, 0.01);
+        }
+        .unit-box {
+            background: #f8fafc;
+            border: 1px solid rgba(241, 245, 249, 0.6);
+            transition: all 0.25s ease;
+        }
+        .unit-box:hover {
+            background: #ffffff;
+            border-color: rgba(37, 99, 235, 0.15);
+            transform: scale(1.01);
+        }
+    </style>
+
+    <script>
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+            alert("Access Denied! Please sign in first to access the academic syllabus framework.");
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+<body class="bg-slate-50/50 min-h-screen text-slate-600 selection:bg-blue-600 selection:text-white flex flex-col md:flex-row">
+
+    <div class="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-gradient-to-tr from-blue-100/60 to-indigo-50/40 rounded-full blur-[130px]"></div>
+        <div class="absolute bottom-[-5%] left-[15%] w-[500px] h-[500px] bg-gradient-to-br from-purple-100/50 to-pink-50/30 rounded-full blur-[130px]"></div>
+    </div>
+
+    <aside class="w-full md:w-64 bg-white border-r border-slate-200/80 p-6 flex flex-col justify-between shrink-0 sticky top-0 md:h-screen z-40">
+        <div class="space-y-8">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-blue-100">
+                    <i class="fa-solid fa-book-open text-xs"></i>
+                </div>
+                <span class="text-lg font-bold text-slate-900 tracking-tight">Campus<span class="text-blue-600 font-extrabold">Library</span></span>
+            </div>
+
+            <nav class="space-y-1.5">
+                <a href="home.html" class="sidebar-link flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-blue-600 hover:bg-slate-50 rounded-xl font-medium text-sm">
+                    <i class="fa-solid fa-chart-pie text-base w-5 text-center"></i> Dashboard
+                </a>
+                <a href="notes.html" class="sidebar-link flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-blue-600 hover:bg-slate-50 rounded-xl font-medium text-sm">
+                    <i class="fa-solid fa-file-lines text-base w-5 text-center"></i> Subject Notes
+                </a>
+                <a href="syllabus.html" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm">
+                    <i class="fa-solid fa-scroll text-base w-5 text-center"></i> Syllabus
+                </a>
+                <a href="pyq.html" class="sidebar-link flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-blue-600 hover:bg-slate-50 rounded-xl font-medium text-sm">
+                    <i class="fa-solid fa-clock-rotate-left text-base w-5 text-center"></i> PYQ Archives
+                </a>
+                <a href="about.html" class="sidebar-link flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-blue-600 hover:bg-slate-50 rounded-xl font-medium text-sm">
+                    <i class="fa-solid fa-circle-info text-base w-5 text-center"></i> About System
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 mt-6 md:mt-0">
+            <button id="navLogoutBtn" class="w-full flex items-center justify-center gap-2.5 px-4 py-3 bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold rounded-xl text-xs tracking-wider uppercase transition-all duration-300">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> End Session
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-10 max-w-6xl mx-auto w-full space-y-8 overflow-y-auto">
+        
+        <section class="glass-panel w-full p-8 rounded-[32px] shadow-xl shadow-slate-100/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <span class="text-xs font-bold tracking-wider uppercase text-blue-600 bg-blue-50 px-3 py-1 rounded-md">Curriculum Guide</span>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">University Syllabus Blueprint</h1>
+                <p class="text-sm text-slate-400 font-medium">Detailed unit-wise curriculum mapping profiles (IKGPTU).</p>
+            </div>
+        </section>
+
+        <section class="w-full">
+            <div class="flex flex-wrap gap-2 pb-2 border-b border-slate-200/60" id="semester-tabs">
+                <button class="semester-tab active px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-slate-900 text-white" onclick="switchSemester(1)">Semester 1</button>
+                <button class="semester-tab px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200/50" onclick="switchSemester(2)">Semester 2</button>
+                <button class="semester-tab px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200/50" onclick="switchSemester(3)">Semester 3</button>
+                <button class="semester-tab px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200/50" onclick="switchSemester(4)">Semester 4</button>
+                <button class="semester-tab px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200/50" onclick="switchSemester(5)">Semester 5</button>
+                <button class="semester-tab px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200/50" onclick="switchSemester(6)">Semester 6</button>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 gap-6" id="subject-grid">
+            
+            <div class="syllabus-card-full p-6 bg-white rounded-2xl shadow-sm" data-semester="1">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-calculator"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Mathematics</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1901</p></div>
+                    </div>
+                    <a href="assets/syllabus/mathss.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-blue-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Sets Theory</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Logic Statement</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Matrices</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Progression</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full p-6 bg-white rounded-2xl shadow-sm" data-semester="1">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-laptop"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Fundamentals of IT</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1902</p></div>
+                    </div>
+                    <a href="assets/syllabus/itsyll.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-blue-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Human Computer Interface</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Concept of Computing</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Spreadsheet</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Electronic Payment System</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full p-6 bg-white rounded-2xl shadow-sm" data-semester="1">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-code"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Problem Solving in C</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1903</p></div>
+                    </div>
+                    <a href="assets/syllabus/csyll.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-blue-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Logic Development</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Data Input and Output</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Functions & Array</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Structures, Unions & File Handling</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full p-6 bg-white rounded-2xl shadow-sm" data-semester="1">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-pen-nib"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">English</h3><p class="text-[11px] text-slate-400 font-medium">BTHU103-18</p></div>
+                    </div>
+                    <a href="assets/syllabus/englishsyll.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-blue-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Introduction</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Language of Communication</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Reading and Understanding</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Writing Skills</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full p-6 bg-white rounded-2xl shadow-sm" data-semester="1">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Human Values</h3><p class="text-[11px] text-slate-400 font-medium">HVPE101-18</p></div>
+                    </div>
+                    <a href="assets/syllabus/hvsyll.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-blue-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Course Introduction</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Harmony in the Human Being</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Harmony in Family & Society</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-blue-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Harmony in Nature & Existence</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="2">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-chart-line"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Fundamentals of Statistics</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1907</p></div>
+                    </div>
+                    <a href="assets/syllabus/statsyl.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-orange-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Statistics and Probability</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Data Frequency Distribution</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Measures of Central tendency</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Measures of Dispersion</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="2">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-leaf"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Environmental Studies</h3><p class="text-[11px] text-slate-400 font-medium">EVS102-18</p></div>
+                    </div>
+                    <a href="assets/syllabus/evssyl.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-orange-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 1 & 2</h6><p class="text-slate-700 text-sm font-medium">Intro & Ecosystem Dynamics</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 3 & 4</h6><p class="text-slate-700 text-sm font-medium">Natural Resources & Biodiversity</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 5 & 6</h6><p class="text-slate-700 text-sm font-medium">Pollution Controls & Field Work</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="2">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-laptop-code"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">OOPs using C++</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1909</p></div>
+                    </div>
+                    <a href="assets/syllabus/c++syll.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-orange-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Principles of OOP</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Classes, Objects & Constructors</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Inheritance & Overloading</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Polymorphism & File IO</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="2">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-server"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Computer Architecture</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1908</p></div>
+                    </div>
+                    <a href="assets/syllabus/csasyll.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-orange-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Logic Gates</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Combinational Circuits</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Sequential Systems</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-orange-500 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Computer Organization</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="3">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-green-50 text-green-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">PC Troubleshooting</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1913</p></div>
+                    </div>
+                    <a href="assets/syllabus/pcsy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-green-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Hardware Systems History</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Configuring Microcomputers</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Peripheral Interfaces</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Diagnosis & System Repairs</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="3">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-green-50 text-green-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-brands fa-python"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Python Programming</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1912</p></div>
+                    </div>
+                    <a href="assets/syllabus/pythonsyl.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-green-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Intro to Python Scripting</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Control Flow Structures</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Modular Functions Structures</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Runtime Exception Handling</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="3">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-green-50 text-green-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-network-wired"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Computer Network</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1911</p></div>
+                    </div>
+                    <a href="assets/syllabus/cnsy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-green-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Data Communications Concepts</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">OSI & TCP/IP Network Models</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">MAC Layer Operations</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Transport Layer Routing</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="3">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-green-50 text-green-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-database"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Data Structures</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1910</p></div>
+                    </div>
+                    <a href="assets/syllabus/dsasy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-green-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Introduction to Data Structures</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Stacks and Queues</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Linked Lists and Trees</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-green-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Graphs, Searching & Sorting</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-table"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">DBMS</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1914</p></div>
+                    </div>
+                    <a href="assets/syllabus/dbmssy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-purple-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Introduction of DBMS</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Relational Architecture</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Database Normalization Theory</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Transaction Recovery Systems</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-palette"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Web Designing</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1916</p></div>
+                    </div>
+                    <a href="assets/syllabus/websyl.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-purple-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Introduction To HTML5</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Lists, Tables and CSS Styles</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Interactive Web Forms Layout</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Client-Side Programming JavaScript</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-desktop"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Operating Systems</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1915</p></div>
+                    </div>
+                    <a href="assets/syllabus/ossy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-purple-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Fundamentals of OS Architecture</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Virtual Memory Management</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">I/O Device Allocation Profiles</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Advanced Distributed Systems</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-gears"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Software Engineering</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1917</p></div>
+                    </div>
+                    <a href="assets/syllabus/softwareeng syl.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-purple-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">The Nature of Software SDLC</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">System Analyst Core Roles</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Design Concepts and Metrics</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-purple-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Testing Quality Fundamentals</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="5">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-pink-50 text-pink-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-brands fa-java"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Java Programming</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1922</p></div>
+                    </div>
+                    <a href="assets/syllabus/javasy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-pink-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Java Programming Fundamentals</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Control Flow Statements</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Arrays and Strings Engineering</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Multithreading & Exception Ecosystem</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="5">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-pink-50 text-pink-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-brands fa-php"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">PHP Programming</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1924</p></div>
+                    </div>
+                    <a href="assets/syllabus/phpsy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-pink-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Introduction to PHP Syntax</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Control Execution Flows</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">File System Systems Handling</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">MySQL Database Connectivity</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="5">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-pink-50 text-pink-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-cloud"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Cloud Computing</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1931</p></div>
+                    </div>
+                    <a href="assets/syllabus/cloudsy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-pink-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Overview of Computing Paradigm</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Hypervisors & Virtualization</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">SLA Metrics Management</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Enterprise Cloud Platforms</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="5">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-pink-50 text-pink-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-microchip"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Internet Of Things</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1929</p></div>
+                    </div>
+                    <a href="assets/syllabus/iotsy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-pink-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Definition and Architecture of IoT</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Domain Specific Vertical IoTs</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">System Management Requirements</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-pink-500 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Raspberry Pi Physical Interfaces</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-list-check"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Software Project Management</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1935</p></div>
+                    </div>
+                    <a href="assets/syllabus/spmsy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-red-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Project Management Concepts</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">The Development Process Cycles</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Risks Assessment Mitigation</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Software Configuration Control</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-bullhorn"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Digital Marketing</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1937</p></div>
+                    </div>
+                    <a href="assets/syllabus/dmsy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-red-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Introduction to Digital Marketing</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Search Engine Optimization (SEO)</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Website Planning & Content Strategy</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Online Advertising & Web Analytics</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-solid fa-brain"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Machine Learning</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1936</p></div>
+                    </div>
+                    <a href="assets/syllabus/mlsy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-red-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Introduction & Data Vectors</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Supervised Learning & Regressions</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Unsupervised Clustering Algorithms</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Reinforcement Learning Models</p></div>
+                </div>
+            </div>
+
+            <div class="syllabus-card-full hidden p-6 bg-white rounded-2xl shadow-sm" data-semester="6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-base shadow-inner"><i class="fa-brands fa-android"></i></div>
+                        <div><h3 class="font-bold text-lg text-slate-900 tracking-tight">Android Programming</h3><p class="text-[11px] text-slate-400 font-medium">UGCA1934</p></div>
+                    </div>
+                    <a href="assets/syllabus/apsy.pdf" target="_blank" class="px-4 py-2 bg-slate-50 hover:bg-red-600 text-slate-700 hover:text-white font-bold text-xs rounded-lg transition-all duration-300"><i class="fa-solid fa-file-pdf mr-1.5"></i> PDF Blueprint</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 1</h6><p class="text-slate-700 text-sm font-medium">Mobile App Characteristics</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 2</h6><p class="text-slate-700 text-sm font-medium">Integrating Cloud Storage Services</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 3</h6><p class="text-slate-700 text-sm font-medium">Mobile Software Engineering Patterns</p></div>
+                    <div class="unit-box p-4 rounded-xl"><h6 class="font-bold text-red-600 text-xs mb-1 uppercase tracking-wider">Unit 4</h6><p class="text-slate-700 text-sm font-medium">Project Android Directory Structure</p></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Tab switching engine
+        window.switchSemester = function(semesterNum) {
+            // Update Active Tab Styles (Clean Minimalist Pill Style)
+            const tabs = document.querySelectorAll('#semester-tabs .semester-tab');
+            tabs.forEach((tab, index) => {
+                if (index === (semesterNum - 1)) {
+                    tab.className = "semester-tab active px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-slate-900 text-white transition-all";
+                } else {
+                    tab.className = "semester-tab px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200/50 transition-all";
+                }
+            });
+
+            // Filter out corresponding full syllabus cards matching the data-semester value
+            const cards = document.querySelectorAll('#subject-grid .syllabus-card-full');
+            cards.forEach(card => {
+                if (parseInt(card.getAttribute('data-semester')) === semesterNum) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        };
+
+        // Navigation Session Sign Out Controller
+        document.getElementById('navLogoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+</html>

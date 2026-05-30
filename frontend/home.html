@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Digital BCA Library</title>
+    <link rel="icon" type="image/png" href="https://img.icons8.com/ios-filled/50/2563eb/open-book.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .sidebar-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar-link.active {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+        }
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(37, 99, 235, 0.25);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.02), 0 10px 10px -5px rgba(0, 0, 0, 0.01);
+        }
+    </style>
+    
+    <script>
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+            alert("Access Denied! Please sign in first.");
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+<body class="bg-slate-50/50 min-h-screen text-slate-600 selection:bg-blue-600 selection:text-white flex flex-col md:flex-row">
+
+    <div class="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-gradient-to-tr from-blue-100/60 to-indigo-50/40 rounded-full blur-[130px]"></div>
+        <div class="absolute bottom-[-5%] left-[15%] w-[500px] h-[500px] bg-gradient-to-br from-purple-100/50 to-pink-50/30 rounded-full blur-[130px]"></div>
+    </div>
+
+    <aside class="w-full md:w-64 bg-white border-r border-slate-200/80 p-6 flex flex-col justify-between shrink-0 sticky top-0 md:h-screen z-40">
+        <div class="space-y-8">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-blue-100">
+                    <i class="fa-solid fa-book-open text-xs"></i>
+                </div>
+                <span class="text-lg font-bold text-slate-900 tracking-tight">Campus<span class="text-blue-600 font-extrabold">Library</span></span>
+            </div>
+
+            <nav class="space-y-1.5">
+                <a href="home.html" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm">
+                    <i class="fa-solid fa-chart-pie text-base w-5 text-center"></i> Dashboard
+                </a>
+                <a href="notes.html" class="sidebar-link flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-blue-600 hover:bg-slate-50 rounded-xl font-medium text-sm">
+                    <i class="fa-solid fa-file-lines text-base w-5 text-center"></i> Subject Notes
+                </a>
+                <a href="syllabus.html" class="sidebar-link flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-blue-600 hover:bg-slate-50 rounded-xl font-medium text-sm">
+                    <i class="fa-solid fa-scroll text-base w-5 text-center"></i> Syllabus
+                </a>
+                <a href="pyq.html" class="sidebar-link flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-blue-600 hover:bg-slate-50 rounded-xl font-medium text-sm">
+                    <i class="fa-solid fa-clock-rotate-left text-base w-5 text-center"></i> PYQ Archives
+                </a>
+                <a href="about.html" class="sidebar-link flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-blue-600 hover:bg-slate-50 rounded-xl font-medium text-sm">
+                    <i class="fa-solid fa-circle-info text-base w-5 text-center"></i> About System
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 mt-6 md:mt-0">
+            <button id="logoutBtn" class="w-full flex items-center justify-center gap-2.5 px-4 py-3 bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold rounded-xl text-xs tracking-wider uppercase transition-all duration-300">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> End Session
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-10 max-w-6xl mx-auto w-full space-y-8 overflow-y-auto">
+        
+        <section class="glass-panel w-full p-8 rounded-[32px] shadow-xl shadow-slate-100/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <span class="text-xs font-bold tracking-wider uppercase text-blue-600 bg-blue-50 px-3 py-1 rounded-md">Academic Dashboard</span>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Digital Resource Matrix</h1>
+                <p class="text-sm text-slate-400 font-medium">Logged in as: <span id="userDisplayEmail" class="text-slate-700 font-bold">student@college.edu</span></p>
+            </div>
+            
+            <div class="flex items-center gap-3 bg-white border border-slate-100 px-4 py-2 rounded-2xl shadow-sm">
+                <div class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></div>
+                <span class="text-xs font-bold tracking-wide text-slate-700 uppercase">System Operational</span>
+            </div>
+        </section>
+
+        <section class="text-left">
+            <h2 class="text-lg font-bold text-slate-900 tracking-tight">Available Educational Tracks</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Select a category below to access curated academic files.</p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="feature-card p-8 rounded-[28px] flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center font-bold text-lg mb-6 shadow-inner">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Subject Resources</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-6 font-medium">
+                        Access structured unit notes, code documentation syntax scripts, and textbook repository files across 6 semesters.
+                    </p>
+                </div>
+                <a href="notes.html" class="w-full text-center py-3 bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs tracking-wide uppercase rounded-xl shadow-sm transition-all duration-300">
+                    Open Notes Deck
+                </a>
+            </div>
+
+            <div class="feature-card p-8 rounded-[28px] flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center font-bold text-lg mb-6 shadow-inner">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">University Papers</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-6 font-medium">
+                        Analyze official archival **IKGPTU** terminal exam question banks to optimize preparation parameters.
+                    </p>
+                </div>
+                <a href="pyq.html" class="w-full text-center py-3 bg-slate-900 hover:bg-purple-600 text-white font-bold text-xs tracking-wide uppercase rounded-xl shadow-sm transition-all duration-300">
+                    Browse Archives
+                </a>
+            </div>
+
+            <div class="feature-card p-8 rounded-[28px] flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center font-bold text-lg mb-6 shadow-inner">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Course Syllabus</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-6 font-medium">
+                        Review unit breakdown profiles, academic marking rules, and specific credit distribution frameworks.
+                    </p>
+                </div>
+                <a href="syllabus.html" class="w-full text-center py-3 bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs tracking-wide uppercase rounded-xl shadow-sm transition-all duration-300">
+                    View Blueprint
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // 1. Inject the logged-in student's email string dynamically into the header view context
+        const savedEmail = localStorage.getItem('userEmail');
+        if (savedEmail) {
+            document.getElementById('userDisplayEmail').textContent = savedEmail;
+        }
+
+        // 2. Clear local browser persistent values when executing the Log out request action
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            
+            // Redirect cleanly back to the system entry portal hub screen
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Digital BCA Library</title>
+    <link rel="icon" type="image/png" href="https://img.icons8.com/ios-filled/50/2563eb/open-book.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-nav { 
+            background: rgba(255, 255, 255, 0.75); 
+            backdrop-filter: blur(20px); 
+            border-bottom: 1px solid rgba(241, 245, 249, 0.9); 
+        }
+        .premium-card {
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.7);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .premium-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(37, 99, 235, 0.3);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.03), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+        }
+    </style>
+
+    <script>
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+            alert("Access Denied! Please sign in first to view system details.");
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+<body class="bg-slate-50/60 min-h-screen text-slate-600 selection:bg-blue-600 selection:text-white">
+
+    <div class="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-gradient-to-tr from-blue-100 to-indigo-50 rounded-full blur-[140px] opacity-70"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-gradient-to-br from-purple-100 to-pink-50 rounded-full blur-[140px] opacity-60"></div>
+    </div>
+
+    <nav class="fixed top-0 w-full h-20 glass-nav z-50 flex items-center px-6 md:px-12">
+        <div class="max-w-7xl mx-auto w-full flex justify-between items-center">
+            <a href="home.html" class="flex items-center gap-3 no-underline group cursor-pointer">
+                <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-blue-200 group-hover:scale-105 transition-all duration-300">
+                    <i class="fa-solid fa-book-open text-sm"></i>
+                </div>
+                <span class="text-xl font-bold text-slate-900 tracking-tight">Campus<span class="text-blue-600 font-extrabold">Library</span></span>
+            </a>
+     
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="home.html" class="font-medium text-slate-600 hover:text-blue-600 transition-colors text-sm">Dashboard</a>
+                <a href="notes.html" class="font-medium text-slate-600 hover:text-blue-600 transition-colors text-sm">Notes</a>
+                <a href="syllabus.html" class="font-medium text-slate-600 hover:text-blue-600 transition-colors text-sm">Syllabus</a>
+                <a href="pyq.html" class="font-medium text-slate-600 hover:text-blue-600 transition-colors text-sm">PYQs</a>
+                <a href="about.html" class="font-semibold text-blue-600 text-sm border-b-2 border-blue-600 pb-1">About</a>
+                <button id="navLogoutBtn" class="bg-slate-900 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-red-600 transition-all duration-300 text-xs tracking-wide uppercase shadow-sm">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-36 pb-24 px-6 max-w-6xl mx-auto">
+        
+        <section class="text-center mb-24 max-w-3xl mx-auto">
+            <span class="text-xs font-bold tracking-widest text-blue-600 uppercase bg-blue-50 px-4 py-1.5 rounded-full inline-block mb-4">Academic Platform</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-6 leading-tight">
+                Empowering the Next Generation of <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Developers</span>
+            </h1>
+            <p class="text-slate-500 text-lg md:text-xl leading-relaxed font-normal">
+                Engineered exclusively for the students of the CCT (BCA) Department. We bridge the critical gap between academic lectures and university board examinations.
+            </p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-28">
+            <div class="premium-card p-10 rounded-3xl shadow-sm">
+                <div class="w-12 h-12 bg-blue-50 text-blue-600 text-xl rounded-2xl flex items-center justify-center mb-6 shadow-inner"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Syllabus Synchronization</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">
+                    Every digital textbook, compiled asset, and semester profile matches the formal **IKGPTU** academic framework point-for-point.
+                </p>
+            </div>
+            
+            <div class="premium-card p-10 rounded-3xl shadow-sm">
+                <div class="w-12 h-12 bg-indigo-50 text-indigo-600 text-xl rounded-2xl flex items-center justify-center mb-6 shadow-inner"><i class="fa-solid fa-bolt"></i></div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Unified Asset Access</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">
+                    Say goodbye to scattered files inside temporary social groups. Our structural ecosystem offers single-click distribution archives instantly.
+                </p>
+            </div>
+        </section>
+
+        <section class="bg-slate-950 rounded-[40px] p-8 md:p-14 text-white shadow-2xl relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="flex flex-col lg:flex-row items-center gap-12 relative z-10">
+                <div class="w-44 h-44 md:w-48 md:h-48 rounded-3xl overflow-hidden border-2 border-slate-800 p-2 bg-slate-900/50 shadow-2xl shrink-0">
+                    <div class="w-full h-full rounded-2xl overflow-hidden bg-gradient-to-br from-slate-800 to-slate-950">
+                        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Medhansh" alt="Developer System Profile Avatar" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="flex-1 text-center lg:text-left">
+                    <div class="flex flex-col lg:flex-row lg:items-center gap-3 mb-3">
+                        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-white">Developed by Parul & Medhansh Mishra</h2>
+                        <span class="lg:ml-2 text-[11px] font-extrabold tracking-wider uppercase bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-full w-fit mx-auto lg:mx-0">Core Team</span>
+                    </div>
+                    
+                    <p class="text-indigo-400 font-bold uppercase tracking-widest text-xs mb-5">BCA Final Year Students @ CCT</p>
+                    
+                    <p class="text-slate-400 font-normal text-sm md:text-base leading-relaxed mb-6 max-w-3xl">
+                        As passionate software engineers focused on solving systemic operational problems, we created this open resource index hub to provide a high-performance web directory layout that optimizes exam analytics across semesters.
+                    </p>
+                    
+                    <div class="flex justify-center lg:justify-start gap-4">
+                        <a href="#" aria-label="LinkedIn Profile Reference Link" class="w-10 h-10 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 hover:-translate-y-0.5 text-slate-400 hover:text-white transition-all duration-300"><i class="fab fa-linkedin-in text-sm"></i></a>
+                        <a href="#" aria-label="GitHub Code Repository Reference Link" class="w-10 h-10 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 hover:-translate-y-0.5 text-slate-400 hover:text-white transition-all duration-300"><i class="fab fa-github text-sm"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.getElementById('navLogoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+</html>
